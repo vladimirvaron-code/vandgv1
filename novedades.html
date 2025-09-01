@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novedades - Belleza & Perfumería</title>
+    <link rel="stylesheet" href="novedades.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">B&P</div>
+            <h1>🌟 Novedades</h1>
+            <p>Descubre lo más nuevo y popular en belleza</p>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-tab active" onclick="showSection('bestsellers')">
+                🔥 Más Vendidos
+            </button>
+            <button class="nav-tab" onclick="showSection('new')">
+                ✨ Nuevos
+            </button>
+            <button class="nav-tab" onclick="showSection('recommended')">
+                💎 Recomendados
+            </button>
+            <button class="nav-tab" onclick="showSection('offers')">
+                🎯 Ofertas
+            </button>
+        </div>
+
+        <!-- Sección Más Vendidos -->
+        <div class="content-section active" id="bestsellers">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Productos Más Vendidos</h2>
+                <p class="section-subtitle">Los favoritos de nuestros clientes</p>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Ventas este mes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfacción</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Entrega promedio</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-grid" id="bestsellersGrid">
+                <!-- Los productos más vendidos se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Sección Nuevos -->
+        <div class="content-section" id="new">
+            <div class="section-header">
+                <h2 class="section-title">✨ Nuevos Lanzamientos</h2>
+                <p class="section-subtitle">Las últimas tendencias en belleza</p>
+            </div>
+
+            <div class="featured-section">
+                <h3 class="featured-title">🎉 ¡Recién llegados!</h3>
+                <p>Sé la primera en probar las últimas innovaciones en belleza y cuidado personal</p>
+                <div class="featured-grid">
+                    <div class="featured-item">
+                        <h4>💄 Maquillaje</h4>
+                        <p>Nuevas fórmulas y colores de temporada</p>
+                    </div>
+                    <div class="featured-item">
+                        <h4>🌿 Cuidado Natural</h4>
+                        <p>Productos orgánicos y sostenibles</p>
+                    </div>
+                    <div class="featured-item">
+                        <h4>✨ Tecnología Avanzada</h4>
+                        <p>Innovación en cuidado de la piel</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-grid" id="newGrid">
+                <!-- Los productos nuevos se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Sección Recomendados -->
+        <div class="content-section" id="recommended">
+            <div class="section-header">
+                <h2 class="section-title">💎 Productos Recomendados</h2>
+                <p class="section-subtitle">Seleccionados especialmente para ti</p>
+            </div>
+
+            <div class="products-grid" id="recommendedGrid">
+                <!-- Los productos recomendados se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Sección Ofertas -->
+        <div class="content-section" id="offers">
+            <div class="section-header">
+                <h2 class="section-title">🎯 Ofertas Especiales</h2>
+                <p class="section-subtitle">Aprovecha estos descuentos increíbles</p>
+            </div>
+
+            <div class="featured-section">
+                <h3 class="featured-title">⚡ Ofertas Flash</h3>
+                <p>Descuentos por tiempo limitado - ¡No te los pierdas!</p>
+            </div>
+
+            <div class="products-grid" id="offersGrid">
+                <!-- Las ofertas se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración
+        const EXCHANGE_RATE = 6.97;
+
+        // Base de datos de productos con información adicional
+        const products = [
+            // Más Vendidos
+            { 
+                id: 1, 
+                name: "Base de Maquillaje True Match", 
+                brand: "L'Oréal", 
+                priceBs: 313.65, 
+                priceUsd: 45.00, 
+                category: "Maquillaje", 
+                emoji: "💄",
+                type: "bestseller",
+                sales: 342,
+                rating: 4.8,
+                reviews: 156
+            },
+            { 
+                id: 2, 
+                name: "Máscara de Pestañas Great Lash", 
+                brand: "Maybelline", 
+                priceBs: 223.04, 
+                priceUsd: 32.00, 
+                category: "Maquillaje", 
+                emoji: "👁️",
+                type: "bestseller",
+                sales: 298,
+                rating: 4.7,
+                reviews: 203
+            },
+            { 
+                id: 3, 
+                name: "Perfume Black Opium", 
+                brand: "Yves Saint Laurent", 
+                priceBs: 1045.50, 
+                priceUsd: 150.00, 
+                category: "Perfumes", 
+                emoji: "🖤",
+                type: "bestseller",
+                sales: 187,
+                rating: 4.9,
+                reviews: 89
+            },
+            { 
+                id: 4, 
+                name: "Crema Corporal Soft", 
+                brand: "Nivea", 
+                priceBs: 153.34, 
+                priceUsd: 22.00, 
+                category: "Cuerpo", 
+                emoji: "🧴",
+                type: "bestseller",
+                sales: 445,
+                rating: 4.6,
+                reviews: 267
+            },
+
+            // Nuevos Productos
+            { 
+                id: 5, 
+                name: "Serum Vitamin C Glow", 
+                brand: "The Ordinary", 
+                priceBs: 278.80, 
+                priceUsd: 40.00, 
+                category: "Cuidado", 
+                emoji: "✨",
+                type: "new",
+                launchDate: "2024-01-15",
+                isNew: true
+            },
+            { 
+                id: 6, 
+                name: "Paleta Sunset Dreams", 
+                brand: "Urban Decay", 
+                priceBs: 418.20, 
+                priceUsd: 60.00, 
+                category: "Maquillaje", 
+                emoji: "🌅",
+                type: "new",
+                launchDate: "2024-01-10",
+                isNew: true
+            },
+            { 
+                id: 7, 
+                name: "Perfume Bloom Garden", 
+                brand: "Gucci", 
+                priceBs: 975.80, 
+                priceUsd: 140.00, 
+                category: "Perfumes", 
+                emoji: "🌸",
+                type: "new",
+                launchDate: "2024-01-08",
+                isNew: true
+            },
+            { 
+                id: 8, 
+                name: "Shampoo Repair Therapy", 
+                brand: "Olaplex", 
+                priceBs: 348.50, 
+                priceUsd: 50.00, 
+                category: "Cabello", 
+                emoji: "🌿",
+                type: "new",
+                launchDate: "2024-01-12",
+                isNew: true
+            },
+
+            // Recomendados
+            { 
+                id: 9, 
+                name: "Kit Skincare Completo", 
+                brand: "CeraVe", 
+                priceBs: 487.75, 
+                priceUsd: 70.00, 
+                category: "Cuidado", 
+                emoji: "🧴",
+                type: "recommended",
+                reason: "Perfecto para pieles sensibles"
+            },
+            { 
+                id: 10, 
+                name: "Labial Líquido Velvet", 
+                brand: "Fenty Beauty", 
+                priceBs: 209.10, 
+                priceUsd: 30.00, 
+                category: "Maquillaje", 
+                emoji: "💋",
+                type: "recommended",
+                reason: "Larga duración y colores vibrantes"
+            },
+            { 
+                id: 11, 
+                name: "Eau de Parfum Libre", 
+                brand: "Yves Saint Laurent", 
+                priceBs: 1115.20, 
+                priceUsd: 160.00, 
+                category: "Perfumes", 
+                emoji: "🕊️",
+                type: "recommended",
+                reason: "Fragancia moderna y sofisticada"
+            },
+
+            // Ofertas
+            { 
+                id: 12, 
+                name: "Set de Brochas Profesional", 
+                brand: "Real Techniques", 
+                priceBs: 174.25, 
+                priceUsd: 25.00, 
+                originalPriceBs: 243.95,
+                originalPriceUsd: 35.00,
+                category: "Maquillaje", 
+                emoji: "🖌️",
+                type: "offer",
+                discount: 30
+            },
+            { 
+                id: 13, 
+                name: "Combo Hidratación Facial", 
+                brand: "Neutrogena", 
+                priceBs: 195.16, 
+                priceUsd: 28.00, 
+                originalPriceBs: 278.80,
+                originalPriceUsd: 40.00,
+                category: "Cuidado", 
+                emoji: "💧",
+                type: "offer",
+                discount: 30
+            },
+            { 
+                id: 14, 
+                name: "Perfume Mini Collection", 
+                brand: "Marc Jacobs", 
+                priceBs: 383.35, 
+                priceUsd: 55.00, 
+                originalPriceBs: 487.75,
+                originalPriceUsd: 70.00,
+                category: "Perfumes", 
+                emoji: "🎁",
+                type: "offer",
+                discount: 21
+            }
+        ];
+
+        // Función para mostrar secciones
+        function showSection(sectionName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remover clase active de todos los tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Cargar productos según la sección
+            loadProducts(sectionName);
+        }
+
+        // Función para cargar productos
+        function loadProducts(type) {
+            const gridId = type + 'Grid';
+            const grid = document.getElementById(gridId);
+            
+            if (!grid) return;
+
+            // Mostrar loading
+            grid.innerHTML = '<div style="text-align: center; padding: 40px;"><div class="loading-animation"></div><p style="margin-top: 20px;">Cargando productos...</p></div>';
+
+            // Simular carga con delay
+            setTimeout(() => {
+                const filteredProducts = products.filter(product => product.type === type);
+                displayProducts(filteredProducts, grid);
+            }, 800);
+        }
+
+        // Función para mostrar productos
+        function displayProducts(productList, container) {
+            container.innerHTML = '';
+
+            productList.forEach((product, index) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card fade-in';
+                productCard.style.animationDelay = `${index * 0.1}s`;
+
+                let badgeHtml = '';
+                let statsHtml = '';
+                let priceHtml = '';
+
+                // Configurar badge según tipo
+                switch(product.type) {
+                    case 'bestseller':
+                        badgeHtml = '<div class="product-badge badge-bestseller">🔥 MÁS VENDIDO</div>';
+                        statsHtml = `
+                            <div class="product-stats">
+                                <div class="stat-item">
+                                    <span>📊</span>
+                                    <span>${product.sales} vendidos</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>⭐</span>
+                                    <span>${product.rating} (${product.reviews})</span>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'new':
+                        badgeHtml = '<div class="product-badge badge-new">✨ NUEVO</div>';
+                        statsHtml = `
+                            <div class="product-stats">
+                                <div class="stat-item">
+                                    <span>📅</span>
+                                    <span>Lanzado: ${new Date(product.launchDate).toLocaleDateString('es-ES')}</span>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'recommended':
+                        badgeHtml = '<div class="product-badge badge-recommended">💎 RECOMENDADO</div>';
+                        statsHtml = `
+                            <div class="product-stats">
+                                <div class="stat-item">
+                                    <span>💡</span>
+                                    <span>${product.reason}</span>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'offer':
+                        badgeHtml = '<div class="product-badge badge-offer">🎯 OFERTA</div>';
+                        priceHtml = `
+                            <div class="product-price">
+                                <div class="price-original">
+                                    Antes: Bs ${product.originalPriceBs.toFixed(2)} / $${product.originalPriceUsd.toFixed(2)}
+                                </div>
+                                <div class="price-current">
+                                    <div>
+                                        <div class="price-bs">Bs ${product.priceBs.toFixed(2)}</div>
+                                        <div class="price-usd">$${product.priceUsd.toFixed(2)}</div>
+                                    </div>
+                                    <div class="discount-percentage">-${product.discount}%</div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                }
+
+                // Precio normal si no es oferta
+                if (product.type !== 'offer') {
+                    priceHtml = `
+                        <div class="product-price">
+                            <div class="price-current">
+                                <div class="price-bs">Bs ${product.priceBs.toFixed(2)}</div>
+                                <div class="price-usd">$${product.priceUsd.toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                productCard.innerHTML = `
+                    ${badgeHtml}
+                    <div class="product-image">
+                        ${product.emoji}
+                        ${product.type === 'bestseller' ? `<div class="sales-indicator">🔥 ${product.sales} vendidos</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-category">${product.category}</div>
+                        ${statsHtml}
+                        ${priceHtml}
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                            🛒 Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(productCard);
+            });
+        }
+
+        // Función para agregar al carrito (placeholder)
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Crear notificación
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #00b894, #00a085);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 5px 15px rgba(0,184,148,0.3);
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px;">${product.emoji}</span>
+                    <div>
+                        <div>${product.name}</div>
+                        <div style="font-size: 12px; opacity: 0.9;">Agregado al carrito</div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOut 0.3s ease-in';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        // Agregar estilos de animación
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar aplicación
+        window.onload = function() {
+            loadProducts('bestsellers');
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971ad8a0c620116c',t:'MTc1NTYxOTA0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog y Tips - Belleza & Perfumería</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .filters {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            position: relative;
+        }
+
+        .article-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .article-content {
+            padding: 25px;
+        }
+
+        .article-date {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .article-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .article-excerpt {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .article-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #ecf0f1;
+            color: #34495e;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .read-more-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .read-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .featured-article {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 20px;
+        }
+
+        .featured-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .featured-excerpt {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        .weekly-tips {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .tip-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .tip-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tip-description {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .newsletter-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 400px;
+            margin: 20px auto 0;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .modal-meta {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        .modal-text h3 {
+            color: #ff6b6b;
+            margin: 25px 0 15px;
+        }
+
+        .modal-text ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .modal-text li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 15px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .featured-article {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                padding: 15px;
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">B&P</div>
+            <h1>📝 Blog y Tips</h1>
+            <p>Consejos semanales de belleza, cuidado y estilo</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterArticles('all')">
+                📚 Todos los artículos
+            </button>
+            <button class="filter-btn" onclick="filterArticles('belleza')">
+                💄 Belleza
+            </button>
+            <button class="filter-btn" onclick="filterArticles('cuidado')">
+                🌿 Cuidado
+            </button>
+            <button class="filter-btn" onclick="filterArticles('perfumes')">
+                🌸 Perfumes
+            </button>
+            <button class="filter-btn" onclick="filterArticles('maquillaje')">
+                🎨 Maquillaje
+            </button>
+            <button class="filter-btn" onclick="filterArticles('tips')">
+                💡 Tips Rápidos
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="weekly-tips">
+                <h2>💡 Tips de la Semana</h2>
+                <p>Consejos rápidos y efectivos para tu rutina diaria</p>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">💧</div>
+                        <div class="tip-title">Hidratación Nocturna</div>
+                        <div class="tip-description">Aplica tu crema hidratante en movimientos ascendentes antes de dormir para una piel radiante al despertar.</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🌞</div>
+                        <div class="tip-title">Protección Solar</div>
+                        <div class="tip-description">Usa protector solar todos los días, incluso en casa. Los rayos UV atraviesan las ventanas.</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">💄</div>
+                        <div class="tip-title">Base Perfecta</div>
+                        <div class="tip-description">Aplica primer antes de la base para una cobertura uniforme y mayor duración del maquillaje.</div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🌸</div>
+                        <div class="tip-title">Perfume Duradero</div>
+                        <div class="tip-description">Aplica perfume en puntos de pulso: muñecas, cuello y detrás de las orejas para mayor duración.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-grid" id="articlesGrid">
+                <!-- Los artículos se cargarán aquí -->
+            </div>
+
+            <div class="newsletter-section">
+                <h3>📧 Suscríbete a nuestro Newsletter</h3>
+                <p>Recibe tips semanales y ofertas exclusivas directamente en tu email</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Tu email aquí...">
+                    <button class="newsletter-btn" onclick="subscribeNewsletter()">Suscribirse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para artículos completos -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalHeader">
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <span id="modalEmoji">📝</span>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <div class="modal-text" id="modalText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de artículos
+        const articles = [
+            {
+                id: 1,
+                title: "Rutina de Skincare para Principiantes: Guía Completa 2024",
+                category: "cuidado",
+                date: "2024-01-15",
+                author: "Dra. María González",
+                emoji: "🌿",
+                excerpt: "Descubre los pasos esenciales para crear una rutina de cuidado facial efectiva, desde la limpieza hasta la hidratación nocturna.",
+                tags: ["skincare", "principiantes", "rutina", "cuidado facial"],
+                featured: true,
+                content: `
+                    <h3>¿Por qué es importante una rutina de skincare?</h3>
+                    <p>Una rutina de cuidado facial consistente es la base de una piel saludable y radiante. No se trata solo de vanidad, sino de mantener la salud de tu piel a largo plazo.</p>
+                    
+                    <h3>Pasos básicos para principiantes:</h3>
+                    <ul>
+                        <li><strong>Limpieza (AM/PM):</strong> Usa un limpiador suave adecuado para tu tipo de piel</li>
+                        <li><strong>Tónico (AM/PM):</strong> Equilibra el pH de tu piel después de la limpieza</li>
+                        <li><strong>Serum (AM/PM):</strong> Aplica ingredientes activos según tus necesidades</li>
+                        <li><strong>Hidratante (AM/PM):</strong> Mantén tu piel hidratada y protegida</li>
+                        <li><strong>Protector Solar (AM):</strong> Nunca olvides la protección UV</li>
+                    </ul>
+                    
+                    <h3>Consejos para empezar:</h3>
+                    <p>Introduce productos nuevos gradualmente, uno a la vez, para identificar qué funciona mejor para tu piel. La consistencia es más importante que tener muchos productos.</p>
+                    
+                    <p>Recuerda que los resultados toman tiempo. Dale al menos 4-6 semanas a tu nueva rutina antes de hacer cambios.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Perfumes para Cada Ocasión: Guía de Fragancias 2024",
+                category: "perfumes",
+                date: "2024-01-12",
+                author: "Sofía Martínez",
+                emoji: "🌸",
+                excerpt: "Aprende a elegir el perfume perfecto para cada momento del día y ocasión especial. Desde fragancias frescas para el día hasta intensas para la noche.",
+                tags: ["perfumes", "fragancias", "ocasiones", "guía"],
+                content: `
+                    <h3>Fragancias para el día</h3>
+                    <p>Para el uso diario, opta por fragancias frescas y ligeras que no sean abrumadoras en espacios cerrados como la oficina.</p>
+                    <ul>
+                        <li><strong>Cítricas:</strong> Perfectas para la mañana, energizantes y refrescantes</li>
+                        <li><strong>Florales suaves:</strong> Elegantes y apropiadas para cualquier ambiente</li>
+                        <li><strong>Acuáticas:</strong> Limpias y modernas, ideales para climas cálidos</li>
+                    </ul>
+                    
+                    <h3>Fragancias para la noche</h3>
+                    <p>Las noches permiten fragancias más intensas y seductoras que dejan una impresión duradera.</p>
+                    <ul>
+                        <li><strong>Orientales:</strong> Cálidas y especiadas, perfectas para cenas románticas</li>
+                        <li><strong>Amaderadas:</strong> Sofisticadas y elegantes para eventos formales</li>
+                        <li><strong>Gourmand:</strong> Dulces y envolventes para ocasiones íntimas</li>
+                    </ul>
+                    
+                    <h3>Consejos de aplicación</h3>
+                    <p>Aplica el perfume en puntos de pulso: muñecas, cuello, detrás de las orejas. No frotes, deja que se seque naturalmente para preservar las notas de la fragancia.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Maquillaje Natural: Técnicas para un Look Fresco",
+                category: "maquillaje",
+                date: "2024-01-10",
+                author: "Ana Rodríguez",
+                emoji: "💄",
+                excerpt: "Domina el arte del maquillaje natural con técnicas profesionales para lograr un look fresco y radiante que realce tu belleza natural.",
+                tags: ["maquillaje natural", "técnicas", "look fresco", "belleza"],
+                content: `
+                    <h3>Preparación de la piel</h3>
+                    <p>La base de un maquillaje natural perfecto es una piel bien preparada. Limpia, hidrata y aplica primer para crear una base uniforme.</p>
+                    
+                    <h3>Técnicas clave:</h3>
+                    <ul>
+                        <li><strong>Base ligera:</strong> Usa menos producto y difumina bien con esponja húmeda</li>
+                        <li><strong>Corrector estratégico:</strong> Solo donde necesites, no en toda la cara</li>
+                        <li><strong>Rubor sutil:</strong> Aplica en las manzanas de las mejillas con movimientos ascendentes</li>
+                        <li><strong>Cejas definidas:</strong> Peina y rellena solo los espacios vacíos</li>
+                        <li><strong>Labios naturales:</strong> Usa tonos nude o un toque de bálsamo con color</li>
+                    </ul>
+                    
+                    <h3>Productos esenciales</h3>
+                    <p>Invierte en una buena base de cobertura media, corrector del tono exacto de tu piel, rubor en tono melocotón o rosa suave, y un bálsamo labial con color.</p>
+                    
+                    <p>Recuerda: menos es más. El objetivo es realzar tu belleza natural, no crear una máscara.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Cuidado del Cabello en Invierno: Protección y Nutrición",
+                category: "cuidado",
+                date: "2024-01-08",
+                author: "Carlos Mendoza",
+                emoji: "❄️",
+                excerpt: "Protege tu cabello de los efectos del frío, la calefacción y la humedad baja con estos consejos profesionales para mantenerlo saludable todo el invierno.",
+                tags: ["cabello", "invierno", "cuidado", "protección"],
+                content: `
+                    <h3>Desafíos del invierno para el cabello</h3>
+                    <p>El frío, el viento y la calefacción pueden resecar el cabello, causar electricidad estática y hacer que se vea opaco y sin vida.</p>
+                    
+                    <h3>Rutina de cuidado invernal:</h3>
+                    <ul>
+                        <li><strong>Hidratación profunda:</strong> Usa mascarillas nutritivas 2-3 veces por semana</li>
+                        <li><strong>Champú suave:</strong> Reduce la frecuencia de lavado para preservar aceites naturales</li>
+                        <li><strong>Protección térmica:</strong> Siempre antes de usar herramientas de calor</li>
+                        <li><strong>Aceites naturales:</strong> Aplica aceite de argán en medios y puntas</li>
+                        <li><strong>Protección física:</strong> Usa gorros de seda o satén para evitar fricción</li>
+                    </ul>
+                    
+                    <h3>Ingredientes clave</h3>
+                    <p>Busca productos con keratina, ácido hialurónico, aceites naturales y mantecas nutritivas como karité o coco.</p>
+                    
+                    <p>Evita el agua muy caliente al lavar el cabello, ya que puede resecarlo aún más. Opta por agua tibia y termina con un enjuague frío para sellar las cutículas.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Tendencias de Belleza 2024: Lo Que Viene Este Año",
+                category: "belleza",
+                date: "2024-01-05",
+                author: "Isabella Torres",
+                emoji: "✨",
+                excerpt: "Descubre las tendencias de belleza que marcarán el 2024, desde el skincare minimalista hasta los colores vibrantes en maquillaje.",
+                tags: ["tendencias", "2024", "belleza", "moda"],
+                content: `
+                    <h3>Skincare Minimalista</h3>
+                    <p>La tendencia hacia rutinas más simples pero efectivas continúa creciendo. Menos productos, más calidad y ingredientes activos comprobados.</p>
+                    
+                    <h3>Tendencias destacadas 2024:</h3>
+                    <ul>
+                        <li><strong>Glass Skin:</strong> Piel ultra luminosa y transparente</li>
+                        <li><strong>Colores vibrantes:</strong> Sombras en tonos neón y metálicos</li>
+                        <li><strong>Cejas naturales:</strong> Formas más orgánicas y texturizadas</li>
+                        <li><strong>Labios glossy:</strong> Brillos intensos en todos los tonos</li>
+                        <li><strong>Contouring suave:</strong> Técnicas más naturales y difuminadas</li>
+                    </ul>
+                    
+                    <h3>Ingredientes del momento</h3>
+                    <p>Bakuchiol (alternativa natural al retinol), péptidos, probióticos para la piel y extractos de plantas adaptógenas están ganando popularidad.</p>
+                    
+                    <p>La sostenibilidad también es clave: packaging reciclable, fórmulas veganas y marcas con compromiso ambiental son cada vez más valoradas.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Rutina de Belleza Express: 5 Minutos para Estar Perfecta",
+                category: "tips",
+                date: "2024-01-03",
+                author: "Lucía Fernández",
+                emoji: "⚡",
+                excerpt: "Para esos días ocupados, aprende a crear una rutina de belleza súper rápida que te haga ver radiante en solo 5 minutos.",
+                tags: ["rutina rápida", "belleza express", "tips", "maquillaje rápido"],
+                content: `
+                    <h3>La rutina de 5 minutos</h3>
+                    <p>Cuando el tiempo apremia, estos pasos te ayudarán a verte increíble sin sacrificar tu agenda.</p>
+                    
+                    <h3>Paso a paso:</h3>
+                    <ul>
+                        <li><strong>Minuto 1:</strong> Hidratante con SPF en toda la cara</li>
+                        <li><strong>Minuto 2:</strong> Corrector solo donde necesites + polvo translúcido</li>
+                        <li><strong>Minuto 3:</strong> Máscara de pestañas + rubor en crema</li>
+                        <li><strong>Minuto 4:</strong> Cejas con gel transparente + bálsamo labial con color</li>
+                        <li><strong>Minuto 5:</strong> Spray fijador y perfume</li>
+                    </ul>
+                    
+                    <h3>Productos multifunción</h3>
+                    <p>Invierte en productos que sirvan para múltiples propósitos: BB cream con SPF, rubor en crema que también sirve para labios, y bálsamos con color.</p>
+                    
+                    <p>Prepara todo la noche anterior: deja los productos organizados y listos para usar. La preparación es clave para una rutina express exitosa.</p>
+                `
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Función para filtrar artículos
+        function filterArticles(category) {
+            currentFilter = category;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Mostrar artículos filtrados
+            displayArticles();
+        }
+
+        // Función para mostrar artículos
+        function displayArticles() {
+            const grid = document.getElementById('articlesGrid');
+            grid.innerHTML = '';
+
+            let filteredArticles = articles;
+            if (currentFilter !== 'all') {
+                filteredArticles = articles.filter(article => article.category === currentFilter);
+            }
+
+            // Artículo destacado (solo si mostramos todos o si hay uno destacado en la categoría)
+            const featuredArticle = filteredArticles.find(article => article.featured);
+            if (featuredArticle && currentFilter === 'all') {
+                const featuredCard = createFeaturedArticle(featuredArticle);
+                grid.appendChild(featuredCard);
+                filteredArticles = filteredArticles.filter(article => !article.featured);
+            }
+
+            // Artículos regulares
+            filteredArticles.forEach((article, index) => {
+                const articleCard = createArticleCard(article, index);
+                grid.appendChild(articleCard);
+            });
+        }
+
+        // Crear artículo destacado
+        function createFeaturedArticle(article) {
+            const card = document.createElement('div');
+            card.className = 'article-card featured-article fade-in';
+            card.innerHTML = `
+                <div class="article-image">
+                    <div class="article-category">${getCategoryName(article.category)}</div>
+                    ${article.emoji}
+                </div>
+                <div class="featured-content">
+                    <div class="article-date">
+                        📅 ${formatDate(article.date)} • ✍️ ${article.author}
+                    </div>
+                    <h2 class="featured-title">${article.title}</h2>
+                    <p class="featured-excerpt">${article.excerpt}</p>
+                    <div class="article-tags">
+                        ${article.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <button class="read-more-btn" onclick="openArticle(${article.id})">
+                        📖 Leer artículo completo
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Crear tarjeta de artículo
+        function createArticleCard(article, index) {
+            const card = document.createElement('div');
+            card.className = 'article-card fade-in';
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.innerHTML = `
+                <div class="article-image">
+                    <div class="article-category">${getCategoryName(article.category)}</div>
+                    ${article.emoji}
+                </div>
+                <div class="article-content">
+                    <div class="article-date">
+                        📅 ${formatDate(article.date)} • ✍️ ${article.author}
+                    </div>
+                    <h3 class="article-title">${article.title}</h3>
+                    <p class="article-excerpt">${article.excerpt}</p>
+                    <div class="article-tags">
+                        ${article.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <button class="read-more-btn" onclick="openArticle(${article.id})">
+                        📖 Leer más
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Obtener nombre de categoría
+        function getCategoryName(category) {
+            const names = {
+                'belleza': '💄 Belleza',
+                'cuidado': '🌿 Cuidado',
+                'perfumes': '🌸 Perfumes',
+                'maquillaje': '🎨 Maquillaje',
+                'tips': '💡 Tips'
+            };
+            return names[category] || category;
+        }
+
+        // Formatear fecha
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Abrir artículo en modal
+        function openArticle(articleId) {
+            const article = articles.find(a => a.id === articleId);
+            if (!article) return;
+
+            document.getElementById('modalEmoji').textContent = article.emoji;
+            document.getElementById('modalTitle').textContent = article.title;
+            document.getElementById('modalMeta').innerHTML = `
+                <span>📅 ${formatDate(article.date)}</span>
+                <span>✍️ ${article.author}</span>
+                <span>${getCategoryName(article.category)}</span>
+            `;
+            document.getElementById('modalText').innerHTML = article.content;
+            document.getElementById('articleModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('articleModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Suscribirse al newsletter
+        function subscribeNewsletter() {
+            const email = document.querySelector('.newsletter-input').value;
+            if (!email || !email.includes('@')) {
+                alert('Por favor ingresa un email válido');
+                return;
+            }
+
+            // Simular suscripción
+            alert('¡Gracias por suscribirte! Recibirás nuestros tips semanales en tu email.');
+            document.querySelector('.newsletter-input').value = '';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Inicializar aplicación
+        window.onload = function() {
+            displayArticles();
+        };
+    </script>
+</body>
+</html>
